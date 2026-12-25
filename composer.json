@@ -1,0 +1,67 @@
+{
+    "name": "typefoundry/letterpress-blade-docs",
+    "description": "The documentation of Letterpress for Laravel and Blade: the Markdown, and the static site built from it",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "league/commonmark": "^2.4",
+        "tailwindphp/tailwindphp": "^1.8",
+        "twig/twig": "^3.21",
+        "typefoundry/letterpress": "^1.0",
+        "typefoundry/letterpress-blade": "^1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5 || ^12.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Typefoundry\\LetterpressBladeDocs\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Typefoundry\\LetterpressBladeDocs\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "platform": {
+            "php": "8.2.0"
+        }
+    },
+    "scripts": {
+        "build": "@php bin/build",
+        "serve": [
+            "Composer\\Config::disableProcessTimeout",
+            "@php -S localhost:8091 -t dist"
+        ],
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=1G",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "check": [
+            "@cs",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../letterpress",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../letterpress-blade",
+            "options": {
+                "symlink": true
+            }
+        }
+    ]
+}
