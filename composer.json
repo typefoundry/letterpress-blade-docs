@@ -53,14 +53,20 @@
             "type": "path",
             "url": "../letterpress",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress": "1.0.0"
+                }
             }
         },
         {
             "type": "path",
             "url": "../letterpress-blade",
             "options": {
-                "symlink": true
+                "symlink": true,
+                "versions": {
+                    "typefoundry/letterpress-blade": "1.0.0"
+                }
             }
         }
     ]
