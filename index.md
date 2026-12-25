@@ -348,14 +348,14 @@ engine in `syntax`:
 `{{ }}` is Blade, filled in now. `[[ ]]` and `[% %]` are for later: they become `{{ }}` and `{% %}` in the email.
 `@{{ Name }}` works too.
 
-| `syntax` | Service | In the view |
-|---|---|---|
-| `simple` | Unisender Go | `[[Name]]`, `[[Name\|customer]]` |
-| `liquid` | Unisender Go | `[[ name ]]`, `[% if vip %]…[% endif %]` |
-| `velocity` | Unisender Go | `$name`, `#if($vip)…#end` |
-| `handlebars` | Amazon SES, Mandrill | `[[name]]`, `[[#each items]]…[[/each]]` |
-| `mustache` | Postmark | `[[name]]`, `[[#lines]]…[[/lines]]` |
-| `mailchimp` | Mailchimp | `*\|FNAME\|*`, `*\|IF:VIP\|*…*\|END:IF\|*` |
+| `syntax` | In the view |
+|---|---|
+| `simple` | `[[Name]]`, `[[Name\|customer]]` |
+| `liquid` | `[[ name ]]`, `[% if vip %]…[% endif %]` |
+| `velocity` | `$name`, `#if($vip)…#end` |
+| `handlebars` | `[[name]]`, `[[#each items]]…[[/each]]` |
+| `mustache` | `[[name]]`, `[[#lines]]…[[/lines]]` |
+| `mailchimp` | `*\|FNAME\|*`, `*\|IF:VIP\|*…*\|END:IF\|*` |
 
 - [`<Substitution name="Name" default="customer" />`](components/Substitution.md) is written the same for every engine.
 - **Data never becomes a substitution**: a customer named `{{Name}}` stays text. Everything `{{ }}` prints is escaped; a
