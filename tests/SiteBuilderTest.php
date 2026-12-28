@@ -68,6 +68,23 @@ final class SiteBuilderTest extends TestCase
         self::assertMatchesRegularExpression('#<h2 id="widths-and-lines".*?</h2>\s*<div class="step"><div class="step-text"><p>The columns are equal.*?data-demo-card.*?<p>Three in a line.*?</div><div class="step-code"><div class="code-block"#s', $row);
     }
 
+    public function testTheTextForTheAgents(): void
+    {
+        $llms = (string) file_get_contents(self::$target.'/llms.txt');
+        self::assertStringStartsWith("# Letterpress\n\n> HTML emails ", $llms);
+        preg_match_all('~\]\(https://acme\.github\.io/docs/([^)]+)\): \S~', $llms, $links);
+        $pages = (new SiteBuilder(\dirname(__DIR__), new BladeEngine(self::$target.'-cache')))->pages();
+        self::assertEqualsCanonicalizing(array_map(static fn (string $page): string => $page.'.md', $pages), $links[1]);
+
+        $full = (string) file_get_contents(self::$target.'/llms-full.txt');
+        foreach ($links[1] as $file) {
+            $markdown = (string) file_get_contents(self::$target.'/'.$file);
+            self::assertStringContainsString($markdown, $full, $file);
+            self::assertStringNotContainsString('```demo', $markdown, $file);
+            self::assertStringNotContainsString('](../letterpress', $markdown, $file);
+        }
+    }
+
     public function testOnlyABuiltSiteIsCleaned(): void
     {
         file_put_contents(self::$target.'/components/Old.html', 'of a removed page');
